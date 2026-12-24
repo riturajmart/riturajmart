@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RITURAJ MART</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
+header{background:#10264a;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:8px 0 0;color:#d9e5ff}
+nav{background:#fff;padding:14px;text-align:center}
+nav a{color:#10264a;text-decoration:none;margin:0 12px;font-weight:bold}
+.hero{background:#dce8ff;text-align:center;padding:35px 15px}
+.hero h2{font-size:27px;margin:0 0 10px}
+.products{padding:20px;max-width:1000px;margin:auto}
+.products h2{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.product{background:white;border-radius:12px;padding:20px;text-align:center;box-shadow:0 2px 8px #0001}
+.pic{font-size:55px}
+.product h3{margin:10px 0}
+.price{color:#087b43;font-weight:bold}
+footer{background:#10264a;color:white;text-align:center;padding:20px;margin-top:25px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>RITURAJ MART</h1>
+<p>Shop Smart • Shop Easy</p>
+</header>
+<nav>
+<a href="#">Home</a>
+<a href="#products">Products</a>
+<a href="#contact">Contact</a>
+</nav>
+<section class="hero">
+<h2>Welcome to RITURAJ MART</h2>
+<p>Your Online Shopping Destination</p>
+</section>
+<section class="products" id="products">
+<h2>Our Products</h2>
+<div class="grid">
+<div class="product">
+<div class="pic">👕</div>
+<h3>T-Shirts</h3>
+<p class="price">Starting ₹299</p>
+</div>
+<div class="product">
+<div class="pic">👖</div>
+<h3>Jeans</h3>
+<p class="price">Starting ₹599</p>
+</div>
+<div class="product">
+<div class="pic">⌚</div>
+<h3>Watches</h3>
+<p class="price">Starting ₹399</p>
+</div>
+<div class="product">
+<div class="pic">🧸</div>
+<h3>Toys</h3>
+<p class="price">Starting ₹199</p>
+</div>
+</div>
+</section>
+<footer id="contact">
+<h3>RITURAJ MART</h3>
+<p>Thank you for visiting our store!</p>
+</footer>
+</body>
+</html>
