@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,162 +8,94 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#10264a;color:white;text-align:center;padding:22px 12px}
-header h1{margin:0;font-size:30px;letter-spacing:2px}
-header p{margin:8px 0 0;color:#d9e5ff}
-nav{background:white;padding:14px;text-align:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 5px #ddd}
-nav a{color:#10264a;text-decoration:none;font-weight:bold;margin:0 10px}
-.hero{background:#dce8ff;text-align:center;padding:30px 15px}
-.hero h2{font-size:27px;margin:0 0 10px}
-.hero p{margin:8px}
-.search{padding:18px;text-align:center}
-.search input{width:95%;max-width:500px;padding:14px;border:1px solid #aaa;border-radius:8px;font-size:16px}
-.categories{text-align:center;padding:5px 10px 15px}
-.categories button{padding:10px 14px;margin:4px;border:0;border-radius:20px;background:#10264a;color:white;font-size:14px}
-.products{padding:15px;max-width:1000px;margin:auto}
-.products h2{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
-.product{background:white;border-radius:12px;padding:12px;text-align:center;box-shadow:0 2px 8px #ddd}
-.pic{font-size:55px;background:#edf1fa;padding:20px;border-radius:10px}
-.product h3{margin:12px 0 5px}
-.price{color:#087c43;font-weight:bold}
-.product button,.cart button{background:#10264a;color:white;border:0;padding:11px;border-radius:7px;width:100%;margin-top:8px}
-.cart{background:white;padding:18px;margin:20px auto;max-width:700px;border-radius:12px}
-.cart h2{text-align:center}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #ddd;padding:10px 0}
-.cart-item button{width:auto;margin:0;padding:7px 12px}
-footer{background:#10264a;color:white;text-align:center;padding:25px;margin-top:25px}
-.hidden{display:none}
+header{background:#111;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;color:#f5c542}
+header p{margin:8px 0 0}
+.search{padding:15px;text-align:center}
+input{width:95%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+h2{text-align:center}
+.categories{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:10px}
+.categories button{background:#222;color:white;border:0;padding:11px 15px;border-radius:20px}
+.categories button.active{background:#e5ad19;color:#111}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;padding:15px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #ddd;text-align:center;padding-bottom:14px}
+.card img{width:100%;height:145px;object-fit:cover}
+.card h3{font-size:15px}
+.price{color:#16843a;font-weight:bold}
+.card button{background:#111;color:white;border:0;padding:10px;border-radius:6px}
+footer{background:#111;color:white;text-align:center;padding:22px;margin-top:25px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>RITURAJ MART</h1>
-<p>YOUR SHOPPING DESTINATION</p>
+<p>Everything You Need, All in One Place</p>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#products">Products</a>
-<a href="#cart">Cart 🛒 (<span id="count">0</span>)</a>
-</nav>
-
-<section class="hero" id="home">
-<h2>Welcome to RITURAJ MART</h2>
-<p>Shop Your Favourite Products</p>
-<p>Quality Products | Best Shopping Experience</p>
-</section>
-
 <div class="search">
-<input type="search" id="search" placeholder="🔍 Search T-shirt, Jeans, Watch, Toys..." oninput="showProducts()">
+<input id="search" placeholder="Search products..." oninput="render()">
 </div>
 
-<div class="categories">
-<button onclick="filterCategory('All')">All</button>
-<button onclick="filterCategory('Men')">Men's Wear</button>
-<button onclick="filterCategory('Watch')">Watches</button>
-<button onclick="filterCategory('Toy')">Toys</button>
-</div>
+<h2>Shop By Category</h2>
+<div class="categories" id="categories"></div>
 
-<section class="products" id="products">
 <h2>Our Products</h2>
-<div class="grid" id="productList"></div>
-</section>
-
-<section class="cart" id="cart">
-<h2>🛒 Your Shopping Cart</h2>
-<div id="cartItems">Your cart is empty.</div>
-<h3>Total: ₹<span id="total">0</span></h3>
-</section>
+<div class="products" id="products"></div>
 
 <footer>
 <h3>RITURAJ MART</h3>
-<p>Thank you for visiting our store!</p>
-<p>Online Shopping Made Easy</p>
+<p>Your Online Shopping Destination</p>
+<p>Order & Enquiry on WhatsApp</p>
 </footer>
 
 <script>
-const products=[
-{id:1,name:"T-Shirts",category:"Men",price:299,emoji:"👕"},
-{id:2,name:"Jeans",category:"Men",price:599,emoji:"👖"},
-{id:3,name:"Shirts",category:"Men",price:399,emoji:"👔"},
-{id:4,name:"Watches",category:"Watch",price:399,emoji:"⌚"},
-{id:5,name:"Toys",category:"Toy",price:199,emoji:"🧸"}
+const categoryList=[
+"All Products","Men's Wear","Women's Wear",
+"Kids Wear","Electronics","Home & Kitchen",
+"Beauty & Personal Care"
 ];
 
-let cart=[];
-let activeCategory="All";
+const items=[
+{name:"Men's T-Shirt",cat:"Men's Wear",price:499,img:"https://placehold.co/400x300?text=Mens+Tshirt"},
+{name:"Men's Jeans",cat:"Men's Wear",price:899,img:"https://placehold.co/400x300?text=Mens+Jeans"},
+{name:"Women's Dress",cat:"Women's Wear",price:699,img:"https://placehold.co/400x300?text=Womens+Dress"},
+{name:"Kids Wear",cat:"Kids Wear",price:399,img:"https://placehold.co/400x300?text=Kids+Wear"},
+{name:"Earphones",cat:"Electronics",price:299,img:"https://placehold.co/400x300?text=Earphones"},
+{name:"Kitchen Set",cat:"Home & Kitchen",price:499,img:"https://placehold.co/400x300?text=Kitchen"},
+{name:"Beauty Kit",cat:"Beauty & Personal Care",price:599,img:"https://placehold.co/400x300?text=Beauty+Kit"}
+];
 
-function showProducts(){
-const search=document.getElementById("search").value.toLowerCase();
-const list=document.getElementById("productList");
-list.innerHTML="";
-const filtered=products.filter(p=>
-p.name.toLowerCase().includes(search) &&
-(activeCategory==="All" || p.category===activeCategory)
-);
-if(filtered.length===0){
-list.innerHTML="<p>No products found.</p>";
-return;
+let selected="All Products";
+let cart=[];
+
+function categories(){
+document.getElementById("categories").innerHTML=
+categoryList.map(c=>`<button class="${selected===c?'active':''}" onclick="selected='${c}';render()">${c}</button>`).join("");
 }
-filtered.forEach(p=>{
-list.innerHTML+=`
-<div class="product">
-<div class="pic">${p.emoji}</div>
+
+function render(){
+categories();
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=items.filter(p=>
+(selected==="All Products"||p.cat===selected)&&
+p.name.toLowerCase().includes(q)
+);
+document.getElementById("products").innerHTML=filtered.length?
+filtered.map((p)=>`
+<div class="card">
+<img src="${p.img}" alt="${p.name}">
 <h3>${p.name}</h3>
 <p class="price">₹${p.price}</p>
-<button onclick="addToCart(${p.id})">Add to Cart 🛒</button>
-</div>`;
-});
+<button onclick="addCart('${p.name}',${p.price})">Add to Cart</button>
+</div>`).join(""):"No products found";
 }
 
-function filterCategory(category){
-activeCategory=category;
-showProducts();
+function addCart(name,price){
+cart.push({name,price});
+alert("Added to cart! Total items: "+cart.length);
 }
 
-function addToCart(id){
-const item=cart.find(x=>x.id===id);
-if(item){item.qty++;}
-else{cart.push({...products.find(x=>x.id===id),qty:1});}
-showCart();
-}
-
-function changeQty(id,change){
-const item=cart.find(x=>x.id===id);
-if(!item)return;
-item.qty+=change;
-if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
-showCart();
-}
-
-function showCart(){
-let total=0;
-let count=0;
-const box=document.getElementById("cartItems");
-if(cart.length===0){
-box.innerHTML="Your cart is empty.";
-}else{
-box.innerHTML=cart.map(item=>{
-total+=item.price*item.qty;
-count+=item.qty;
-return `<div class="cart-item">
-<span>${item.emoji} ${item.name} - ₹${item.price}</span>
-<span>
-<button onclick="changeQty(${item.id},-1)">−</button>
-${item.qty}
-<button onclick="changeQty(${item.id},1)">+</button>
-</span>
-</div>`;
-}).join("");
-}
-document.getElementById("total").textContent=total;
-document.getElementById("count").textContent=count;
-}
-
-showProducts();
-showCart();
+render();
 </script>
 </body>
 </html>
