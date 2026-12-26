@@ -1,101 +1,114 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RITURAJ MART</title>
+<title>RiturajMart</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#222}
-header{background:#111;color:white;padding:22px 15px;text-align:center}
-header h1{margin:0;color:#f5c542}
-header p{margin:8px 0 0}
-.search{padding:15px;text-align:center}
-input{width:95%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-h2{text-align:center}
-.categories{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:10px}
-.categories button{background:#222;color:white;border:0;padding:11px 15px;border-radius:20px}
-.categories button.active{background:#e5ad19;color:#111}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;padding:15px}
-.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #ddd;text-align:center;padding-bottom:14px}
-.card img{width:100%;height:145px;object-fit:cover}
-.card h3{font-size:15px}
-.price{color:#16843a;font-weight:bold}
-.card button{background:#111;color:white;border:0;padding:10px;border-radius:6px}
-footer{background:#111;color:white;text-align:center;padding:22px;margin-top:25px}
+body{font-family:Arial;margin:0;background:#f4f4f4}
+header{background:#171717;color:white;text-align:center;padding:20px}
+.products{display:flex;flex-wrap:wrap;gap:15px;padding:15px;justify-content:center}
+.product{background:white;padding:15px;width:260px;border-radius:10px;text-align:center}
+.product img{width:100%;height:180px;object-fit:cover}
+button{padding:12px;border:0;border-radius:6px;cursor:pointer;margin:5px}
+.cart{background:#222;color:white}
+.buy{background:#087b35;color:white}
+#cart{background:white;padding:15px;margin:15px;border-radius:10px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>RITURAJ MART</h1>
-<p>Everything You Need, All in One Place</p>
+<h1>RITURAJMART</h1>
+<p>Online Shopping Store</p>
 </header>
 
-<div class="search">
-<input id="search" placeholder="Search products..." oninput="render()">
+<h2 style="text-align:center">Our Products</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="https://placehold.co/300x200?text=Mens+T-Shirt">
+<h3>Men's T-Shirt</h3>
+<p>₹499</p>
+<button class="cart" onclick="addCart('Men T-Shirt',499)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Men T-Shirt',499)">Buy Now</button>
 </div>
 
-<h2>Shop By Category</h2>
-<div class="categories" id="categories"></div>
+<div class="product">
+<img src="https://placehold.co/300x200?text=Jeans">
+<h3>Men's Jeans</h3>
+<p>₹899</p>
+<button class="cart" onclick="addCart('Men Jeans',899)">Add to Cart</button>
+<button class="buy" onclick="buyNow('Men Jeans',899)">Buy Now</button>
+</div>
 
-<h2>Our Products</h2>
-<div class="products" id="products"></div>
+</div>
 
-<footer>
-<h3>RITURAJ MART</h3>
-<p>Your Online Shopping Destination</p>
-<p>Order & Enquiry on WhatsApp</p>
-</footer>
+<div id="cart">
+<h2>🛒 My Cart</h2>
+<div id="items">No items added</div>
+<h3 id="total">Total: ₹0</h3>
+<button class="buy" onclick="checkout()">Checkout</button>
+</div>
 
 <script>
-const categoryList=[
-"All Products","Men's Wear","Women's Wear",
-"Kids Wear","Electronics","Home & Kitchen",
-"Beauty & Personal Care"
-];
-
-const items=[
-{name:"Men's T-Shirt",cat:"Men's Wear",price:499,img:"https://placehold.co/400x300?text=Mens+Tshirt"},
-{name:"Men's Jeans",cat:"Men's Wear",price:899,img:"https://placehold.co/400x300?text=Mens+Jeans"},
-{name:"Women's Dress",cat:"Women's Wear",price:699,img:"https://placehold.co/400x300?text=Womens+Dress"},
-{name:"Kids Wear",cat:"Kids Wear",price:399,img:"https://placehold.co/400x300?text=Kids+Wear"},
-{name:"Earphones",cat:"Electronics",price:299,img:"https://placehold.co/400x300?text=Earphones"},
-{name:"Kitchen Set",cat:"Home & Kitchen",price:499,img:"https://placehold.co/400x300?text=Kitchen"},
-{name:"Beauty Kit",cat:"Beauty & Personal Care",price:599,img:"https://placehold.co/400x300?text=Beauty+Kit"}
-];
-
-let selected="All Products";
 let cart=[];
-
-function categories(){
-document.getElementById("categories").innerHTML=
-categoryList.map(c=>`<button class="${selected===c?'active':''}" onclick="selected='${c}';render()">${c}</button>`).join("");
-}
-
-function render(){
-categories();
-let q=document.getElementById("search").value.toLowerCase();
-let filtered=items.filter(p=>
-(selected==="All Products"||p.cat===selected)&&
-p.name.toLowerCase().includes(q)
-);
-document.getElementById("products").innerHTML=filtered.length?
-filtered.map((p)=>`
-<div class="card">
-<img src="${p.img}" alt="${p.name}">
-<h3>${p.name}</h3>
-<p class="price">₹${p.price}</p>
-<button onclick="addCart('${p.name}',${p.price})">Add to Cart</button>
-</div>`).join(""):"No products found";
-}
 
 function addCart(name,price){
 cart.push({name,price});
-alert("Added to cart! Total items: "+cart.length);
+showCart();
+alert("Product added to cart!");
 }
 
-render();
+function showCart(){
+let html="";
+let total=0;
+cart.forEach((item,i)=>{
+html+=`<p>${item.name} - ₹${item.price}
+<button onclick="removeItem(${i})">Remove</button></p>`;
+total+=item.price;
+});
+document.getElementById("items").innerHTML=html||"No items added";
+document.getElementById("total").innerText="Total: ₹"+total;
+}
+
+function removeItem(i){
+cart.splice(i,1);
+showCart();
+}
+
+function buyNow(name,price){
+order(name,price);
+}
+
+function checkout(){
+if(cart.length===0){
+alert("Please add a product first!");
+return;
+}
+order(cart.map(x=>x.name).join(", "),cart.reduce((s,x)=>s+x.price,0));
+}
+
+function order(product,total){
+let name=prompt("Enter your name:");
+if(!name)return;
+let phone=prompt("Enter mobile number:");
+if(!phone)return;
+let address=prompt("Enter full delivery address:");
+if(!address)return;
+
+let message=`New Order - RiturajMart
+Name: ${name}
+Mobile: ${phone}
+Address: ${address}
+Product: ${product}
+Total: ₹${total}`;
+
+window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+}
 </script>
+
 </body>
 </html>
